@@ -1,159 +1,185 @@
 @import "tailwindcss";
 
 @theme {
-  --spacing-4: 4px;
+  /* breakpoint batas HP dibawah ukuran ini */
+  --breakpoint-lg: 64rem;
+
+  /* w-sidebar, h-topbar, dll */
+  --spacing-sidebar: 220px;
+  --spacing-topbar: 64px;
+  --spacing-header-mobile: 56px;
+  --spacing-touch: 44px;
+
+  /* tinggi komponen */
+  --spacing-btn: 35px;
+  --spacing-edit: 25px;
+  --spacing-input: 44px;
+  --spacing-row: 55px;
+  --spacing-parameter: 148px;
+  --spacing-dropzone: 192px;
+
+  /* radius komponent tertentu */
+  --radius-badge: 5px;
+  --radius-control: 8px;
+  --radius-parameter: 12px;
+  --radius-panel: 14px;
+  --radius-hero: 16px;
+
+  /* palet dasar : bg-primary-500 */
+  --color-primary-50: #eef1ff;
+  --color-primary-100: #e6eaff;
+  --color-primary-200: #9baaf7;
+  --color-primary-500: #4a65fd;
+  --color-primary-700: #3049cd;
+  --color-primary-800: #293daf;
+
+  /* SEMANTIC PALET */
+  --color-brand: var(--color-primary-500);
+  --color-action: var(--color-primary-700);
+  --color-nav-active: var(--color-primary-50);
+
+  --color-canvas: #eef2ff;
+  --color-surface: #ffffff;
+  --color-ink: #151e34;
+  --color-ink-muted: #53617b;
+  --color-line: #e1e7f0;
+
+  /* FLAG STATUS */
+  --color-critical-bg: #fff0f1;
+  --color-critical-fg: #a8203d;
+  --color-high-bg: #fff1e7;
+  --color-high-fg: #9b410f;
+  --color-abnormal-bg: #fff6d9;
+  --color-abnormal-fg: #805500;
+  --color-control-bg: #f2eeff;
+  --color-control-fg: #6242ae;
+  --color-default-bg: var(--color-primary-50);
+  --color-default-fg: var(--color-primary-700);
+  --color-valid-bg: #eaf7f1;
+  --color-valid-fg: #14894e;
+
+  /* font body */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  /* font heading */
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* 1. HEADINGS (Poppins) */
+  /* H1 */
+  --text-h1-mobile: 28px;
+  --text-h1-mobile--line-height: 36px;
+  --text-h1: 34px;
+  --text-h1--line-height: 44px;
+
+  /* H2 */
+  --text-h2-mobile: 22px;
+  --text-h2-mobile--line-height: 30px;
+  --text-h2: 28px;
+  --text-h2--line-height: 38px;
+
+  /* H3 */
+  --text-h3-mobile: 20px;
+  --text-h3-mobile--line-height: 28px;
+  --text-h3: 24px;
+  --text-h3--line-height: 32px;
+
+  /* H4 */
+  --text-h4-mobile: 18px;
+  --text-h4-mobile--line-height: 24px;
+  --text-h4: 20px;
+  --text-h4--line-height: 28px;
+
+  /* H5 */
+  --text-h5-mobile: 15px;
+  --text-h5-mobile--line-height: 22px;
+  --text-h5: 16px;
+  --text-h5--line-height: 24px;
+
+  /* H6 */
+  --text-h6-mobile: 13px;
+  --text-h6-mobile--line-height: 18px;
+  --text-h6: 14px;
+  --text-h6--line-height: 20px;
+
+  /* 2. BODY & UI TEXT (DM Sans) */
+  --text-body-l: 16px;
+  --text-body-l--line-height: 24px;
+
+  --text-body-m: 14px;
+  --text-body-m--line-height: 20px;
+
+  --text-body-s: 13px;
+  --text-body-s--line-height: 18px;
+
+  --text-label-nav: 14px;
+  --text-label-nav--line-height: 19px;
+
+  --text-label-field: 13px;
+  --text-label-field--line-height: 18px;
+
+  --text-table-cell: 12px;
+  --text-table-cell--line-height: 17px;
+
+  --text-table-header: 11px;
+  --text-table-header--line-height: 15px;
+
+  --text-button-default: 12px;
+  --text-button-default--line-height: 17px;
+
+  --text-button-compact: 11px;
+  --text-button-compact--line-height: 15px;
+
+  --text-badge: 11px;
+  --text-badge--line-height: 15px;
+
+  --text-caption: 11px;
+  --text-caption--line-height: 15px;
+
+  --text-overline: 10px;
+  --text-overline--line-height: 14px;
+
+  --text-parameter: 29px;
+  --text-parameter--line-height: 40px;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  h1 {
+    @apply text-h1-mobile md:text-h1 font-bold;
+  }
+  h2 {
+    @apply text-h2-mobile md:text-h2 font-semibold;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h3 {
+    @apply text-h3-mobile md:text-h3 font-semibold;
+  }
+
+  h4 {
+    @apply text-h4-mobile md:text-h4 font-semibold;
+  }
+
+  h5 {
+    @apply text-h5-mobile md:text-h5 font-semibold;
+  }
+
+  h6 {
+    @apply text-h6-mobile md:text-h6 font-semibold;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding: 10px;
-}
-form {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 10px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  /* garis pemisah */
-  border-bottom: 1px solid #e0e0e0;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-form h4 {
-  margin: auto;
-}
-button {
-  width: 100%;
-  height: 50px;
-  font-size: large;
-  border: 1px solid #f1f1f1;
-  border-radius: 10px;
-  background-color: rgb(74, 101, 253);
-  cursor: pointer;
-}
-
-.item-info {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  width: 100%;
-  padding: 8px;
-  gap: 8px;
-}
-
-.item-qty {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 25px;
-}
-
-.qty-group {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-}
-
-input {
-  height: 40px;
-  width: 100%;
-  border: 1px solid #f1f1f1;
-  border-radius: 6px;
-  font-size: medium;
-  padding: 8px;
-}
-
-.var-result {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #f1f1f1;
-  border-radius: 5px;
-}
-
-.var-result h4 {
-  margin: auto;
-}
-
-.var-group {
-  display: flex;
-  justify-content: start;
-  gap: 10px;
-}
-
-.var-result p {
-  text-align: start;
-}
-
-.check-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 8px;
-}
-.check-group input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  margin: 0;
-}
-.flag-card {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  width: 100%;
-}
-.flag-card h5 {
-  margin: 0;
-}
-.flag-card ul {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  margin: 0;
-}
-
-@media (min-width: 1024px) {
-  form {
-    max-width: 800px;
-  }
-  .var-result {
-    max-width: 800px;
-  }
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
 }

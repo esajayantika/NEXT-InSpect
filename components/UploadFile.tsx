@@ -15,7 +15,9 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
 
   // fungsi reset inputan sebelum masukin data baru
   const handleReset = () => {
-    (setParsedData(null), setFileName(""), onReset());
+    setParsedData(null);
+    setFileName("");
+    onReset();
   };
 
   const onDrop = useCallback(

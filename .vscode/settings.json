@@ -1,0 +1,7 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "workbench.colorCustomizations": {
+    "gitDecoration.untrackedResourceForeground": "#4ade80",
+    "gitDecoration.modifiedResourceForeground": "#fb923c"
+  }
+}
