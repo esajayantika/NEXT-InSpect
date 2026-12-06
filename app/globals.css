@@ -40,6 +40,7 @@
 
   --color-canvas: #eef2ff;
   --color-surface: #ffffff;
+  --color-surface-selected: #eef1ff;
   --color-ink: #151e34;
   --color-ink-muted: #53617b;
   --color-line: #e1e7f0;
@@ -116,10 +117,10 @@
   --text-label-field: 13px;
   --text-label-field--line-height: 18px;
 
-  --text-table-cell: 12px;
+  --text-table-cell: 17px;
   --text-table-cell--line-height: 17px;
 
-  --text-table-header: 11px;
+  --text-table-header: 12px;
   --text-table-header--line-height: 15px;
 
   --text-button-default: 12px;
@@ -139,6 +140,71 @@
 
   --text-parameter: 29px;
   --text-parameter--line-height: 40px;
+}
+
+.text-body-l {
+  font-size: var(--text-body-l);
+  line-height: var(--text-body-l--line-height);
+}
+
+.text-body-m {
+  font-size: var(--text-body-m);
+  line-height: var(--text-body-m--line-height);
+}
+
+.text-body-s {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s--line-height);
+}
+
+.text-label-nav {
+  font-size: var(--text-label-nav);
+  line-height: var(--text-label-nav--line-height);
+}
+
+.text-label-field {
+  font-size: var(--text-label-field);
+  line-height: var(--text-label-field--line-height);
+}
+
+.text-table-cell {
+  font-size: var(--text-table-cell);
+  line-height: var(--text-table-cell--line-height);
+}
+
+.text-table-header {
+  font-size: var(--text-table-header);
+  line-height: var(--text-table-header--line-height);
+}
+
+.text-button-default {
+  font-size: var(--text-button-default);
+  line-height: var(--text-button-default--line-height);
+}
+
+.text-button-compact {
+  font-size: var(--text-button-compact);
+  line-height: var(--text-button-compact--line-height);
+}
+
+.text-badge {
+  font-size: var(--text-badge);
+  line-height: var(--text-badge--line-height);
+}
+
+.text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+.text-overline {
+  font-size: var(--text-overline);
+  line-height: var(--text-overline--line-height);
+}
+
+.text-parameter {
+  font-size: var(--text-parameter);
+  line-height: var(--text-parameter--line-height);
 }
 
 @layer base {

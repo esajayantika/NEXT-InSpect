@@ -8,7 +8,7 @@ import Data from "@/assets/navbar/data.svg";
 
 const NavBar = () => {
   return (
-    <div className="flex flex-wrap items-center p-4 lg:h-full lg:flex-col lg:flex-nowrap justify-between lg:items-stretch lg:gap-7 lg:p-2.5 bg-surface border-line">
+    <div className="flex flex-wrap items-center py-2 px-4 lg:h-full lg:flex-col lg:flex-nowrap justify-between lg:items-stretch gap-3 lg:gap-7 lg:p-2.5 bg-surface border-0 lg:border-r border-[#cbd5e1]">
       <div className="contents lg:flex lg:flex-col lg:gap-5 justify-center">
         <Image src={Logo} alt="logo-inspect" className="order-1 h-10 w-auto lg:order-0 lg:h-auto lg:w-full" />
 
@@ -20,12 +20,12 @@ const NavBar = () => {
             Dashboard
           </Link>
 
-          <Link href="/" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
+          <Link href="/reports" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
             <Image src={Report} alt="logo-report" className="size-5 shrink-0" />
             Detail Reports
           </Link>
 
-          <Link href="/" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
+          <Link href="/importdata" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
             <Image src={Data} alt="logo-data" className="size-5 shrink-0" />
             Data
           </Link>
