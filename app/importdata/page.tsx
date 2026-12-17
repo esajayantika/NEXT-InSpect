@@ -3,7 +3,7 @@
 import UploadFile from "@/components/UploadFile";
 import { useApp } from "@/context/AppContext";
 
-const page = () => {
+const Page = () => {
   const { handleImportCsv, resetItems } = useApp();
 
   return (
@@ -13,4 +13,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

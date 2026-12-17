@@ -10,9 +10,11 @@ const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
   return (
     <div>
       <h1>Report Variance</h1>
-      <button className="btn-generate" type="button" onClick={onGenerate}>
-        Generate
-      </button>
+      <div className="items-center justify-center min-h-10">
+        <button className=" w-50 h-12.5 border border-amber-50 rounded-2xl text-surface text-body-m bg-action cursor-pointer" type="button" onClick={onGenerate}>
+          Generate
+        </button>
+      </div>
 
       {reports &&
         reports.map((report, index) => (

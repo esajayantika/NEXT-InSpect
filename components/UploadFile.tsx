@@ -68,12 +68,13 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
     <>
       <div {...getRootProps({ className: `dropzone ${isDragActive ? "dropzone-active" : ""}` })}>
         <input {...getInputProps()} />
-        {isDragActive ? <p>Lepaskan file CSV disini...</p> : <p>Drag & drop file CSV, atau klik untuk memilih...</p>}
+        {isDragActive ? <p>Lepaskan file CSV disini...</p> : <p>Drag & drop file CSV, atau klik area untuk memilih...</p>}
       </div>
-
-      <button type="button" style={{ width: "200px", height: "50px", border: "1px solid #f1f1f1", borderRadius: "10px", backgroundColor: "rgb(74, 101, 253)", cursor: "pointer" }} onClick={handleReset}>
-        Reset data
-      </button>
+      <div className="flex items-center justify-center min-h-10">
+        <button type="button" className="w-50 h-12.5 border border-amber-50 rounded-2xl text-surface text-body-m bg-action cursor-pointer" onClick={handleReset}>
+          Reset data
+        </button>
+      </div>
 
       {fileName && <p>File dipilih: {fileName}</p>}
 

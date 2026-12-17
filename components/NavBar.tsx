@@ -10,7 +10,7 @@ const NavBar = () => {
   return (
     <div className="flex flex-wrap items-center py-2 px-4 lg:h-full lg:flex-col lg:flex-nowrap justify-between lg:items-stretch gap-3 lg:gap-7 lg:p-2.5 bg-surface border-0 lg:border-r border-[#cbd5e1]">
       <div className="contents lg:flex lg:flex-col lg:gap-5 justify-center">
-        <Image src={Logo} alt="logo-inspect" className="order-1 h-10 w-auto lg:order-0 lg:h-auto lg:w-full" />
+        <Image src={Logo} loading="eager" alt="logo-inspect" className="order-1 h-10 w-auto lg:order-0 lg:h-auto lg:w-full" />
 
         <nav className="order-3 flex w-full overflow-x-auto lg:order-0 lg:flex-col lg:overflow-visible">
           <div className="hidden lg:block px-3 pb-1 text-xs font-medium text-ink-muted">Menu</div>

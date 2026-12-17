@@ -40,7 +40,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-5 lg:gap-3 mt-3 lg:h-parameter">
         <div className="bg-surface p-4 rounded-parameter ">
           <div className="flex justify-between">
-            <Image src={NotScan} alt="Notscan" />
+            <Image className="size-7.5 shrink-0" src={NotScan} alt="Notscan" />
             <span className=" flex items-center gap-1.5 rounded-full bg-critical-bg p-2 text-badge text-critical-fg">
               <span className=" inline-block shrink-0 h-1.5 w-1.5 rounded-full bg-critical-fg"></span>
               Critical
@@ -54,7 +54,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
         </div>
         <div className="bg-surface p-4 rounded-parameter">
           <div className="flex justify-between">
-            <Image src={HighValue} alt="Highvalue" />
+            <Image className="size-7.5 shrink-0" src={HighValue} alt="Highvalue" />
             <span className=" flex items-center gap-1.5 rounded-full bg-high-bg p-2 text-badge text-high-fg">
               <span className=" inline-block shrink-0 h-1.5 w-1.5 rounded-full bg-high-fg"></span>
               High
@@ -68,7 +68,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
         </div>
         <div className="bg-surface p-4 rounded-parameter">
           <div className="flex justify-between">
-            <Image src={Abnormal} alt="Abnormal" />
+            <Image className="size-7.5 shrink-0" src={Abnormal} alt="Abnormal" />
             <span className=" flex items-center gap-1.5 rounded-full bg-abnormal-bg p-2 text-badge text-abnormal-fg">
               <span className=" inline-block shrink-0 h-1.5 w-1.5 rounded-full bg-abnormal-fg"></span>
               Abnormal
@@ -82,7 +82,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
         </div>
         <div className="bg-surface p-4 rounded-parameter">
           <div className="flex justify-between">
-            <Image src={Sc} alt="Stockcontrol" />
+            <Image className="size-7.5 shrink-0" src={Sc} alt="Stockcontrol" />
             <span className=" flex items-center gap-1.5 rounded-full bg-control-bg p-2 text-badge text-control-fg">
               <span className=" inline-block shrink-0 h-1.5 w-1.5 rounded-full bg-control-fg"></span>
               SC
@@ -96,7 +96,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
         </div>
         <div className="bg-surface p-4 rounded-parameter gap-4">
           <div className="flex justify-between">
-            <Image src={Dmove} alt="Deadmoving" />
+            <Image className="size-7.5 shrink-0" src={Dmove} alt="Deadmoving" />
             <span className=" flex items-center gap-1.5 rounded-full bg-default-bg p-2 text-badge text-default-fg">
               <span className=" inline-block shrink-0 h-1.5 w-1.5 rounded-full bg-default-fg"></span>
               Slow
