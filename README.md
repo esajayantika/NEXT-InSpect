@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InSpect
+## Introduction
 
-## Getting Started
+InSpect (Inventory Inspection) is a decision support application designed as a validation layer for finalized stock count data. It analyzes inventory variances, categorizes potential discrepancies, and highlights specific findings that require further attention before stock adjustments are processed.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The application was developed to address discrepancies between finalized stock count data and actual inventory conditions. During field verification, these discrepancies were often traced to human errors, such as overlooked corrections or incorrect item verification, and in some cases, potential data manipulation at audited stores.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The verification process between Inventory Control Officers and field personnel could become time-consuming, making it difficult to establish data accuracy and reliability before adjustments were made.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+InSpect was built to serve as a final validation layer at the operational level, helping identify and categorize inventory discrepancies before the verified results are escalated to Head Office for system adjustments.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Preview
 
-## Learn More
+**Dashboard**
 
-To learn more about Next.js, take a look at the following resources:
+<img width="500" alt="inspect" src="https://github.com/user-attachments/assets/8207734b-f4ec-4d2c-aaf3-7eb0d7aa2e18" />
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **CSV Data Import:** Allows users to upload finalized stock count data in CSV format through the Data menu for further analysis.
 
-## Deploy on Vercel
+- **Automated Variance Analysis:** Generates detailed reports based on uploaded data, identifying inventory discrepancies and providing specific reasons why each variance requires attention.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Variance Summary Dashboard:** Presents an overview of inventory discrepancies, including summary counts grouped by their respective categories.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Priority Findings:** Highlights the top inventory discrepancies that require the most attention, ranked by the number of triggered validation flags.
+
+## Tech Stack
+- Next.js
+- React
+- TypeScript
+- Tailwind
+- Papaparse
+- React-dropzone
+- Bootstrap icons
+
+## Author
+- Github : https://github.com/esajayantika
+- Linkedin : https://linkedin.com/in/i-putu-esa-jayantika
