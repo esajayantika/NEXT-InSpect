@@ -15,17 +15,17 @@ const NavBar = () => {
         <nav className="order-3 flex w-full overflow-x-auto lg:order-0 lg:flex-col lg:overflow-visible">
           <div className="hidden lg:block px-3 pb-1 text-xs font-medium text-ink-muted">Menu</div>
 
-          <Link href="/" className=" flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2 ">
+          <Link href="/" className=" flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2 hover:bg-primary-100">
             <Image src={Dashboard} alt="logo-dashboard" className="size-5 shrink-0" />
             Dashboard
           </Link>
 
-          <Link href="/reports" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
+          <Link href="/reports" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2 hover:bg-primary-100">
             <Image src={Report} alt="logo-report" className="size-5 shrink-0" />
             Detail Reports
           </Link>
 
-          <Link href="/importdata" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2">
+          <Link href="/importdata" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control px-3 py-2 hover:bg-primary-100">
             <Image src={Data} alt="logo-data" className="size-5 shrink-0" />
             Data
           </Link>

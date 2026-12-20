@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Poppins, DM_Sans } from "next/font/google";
+import { Poppins, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import NavBar from "@/components/NavBar";
 import TopBar from "@/components/TopBar";
 import { AppProvider } from "@/context/AppContext";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${poppins.variable}`}>
+    <html lang="en" className={cn(dmSans.variable, poppins.variable, "font-sans", inter.variable)}>
       <body className="min-h-screen flex flex-col lg:flex-row">
         <AppProvider>
           <aside className="lg:sticky lg:top-0 lg:h-screen lg:w-sidebar shrink-0 text-ink">
