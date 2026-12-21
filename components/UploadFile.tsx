@@ -1,9 +1,13 @@
+"use client";
+
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Papa from "papaparse";
 import type { CsvData } from "../types";
+import { parse } from "path";
 
 type DataInputProps = {
   onadd: (items: CsvData[]) => void;
@@ -143,13 +147,46 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
         )}
       </div>
 
-      {/* Preview data yang berhasil di parsing */}
-      {parsedData && (
-        <div style={{ marginTop: "20px" }}>
-          <h5>Pratinjau Data: </h5>
-          <pre style={{ background: "#f5f5f5", padding: "10px", maxHeight: "200px", overflow: "auto" }}>{JSON.stringify(parsedData, null, 2)}</pre>
+      <div className="flex flex-col w-full bg-surface p-4 rounded-lg">
+        <div className="flex flex-row items-center justify-between">
+          <div className="flex flex-col">
+            <h4>Imported Data</h4>
+            <p className="text-body-s">Preview source data before generating the report</p>
+          </div>
+          <div className="text-action bg-surface-selected p-2 border rounded-2xl">
+            <p className="text-badge">{parsedData?.length} Rows</p>
+          </div>
         </div>
-      )}
+        <div className="w-full overflow-x-auto rounded-md border">
+          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="lg:w-[15%]">SKU</TableHead>
+                <TableHead className="lg:w-[37%]">Name</TableHead>
+                <TableHead className="text-center lg:w-[12%]">SOH</TableHead>
+                <TableHead className="text-center lg:w-[16%] whitespace-nowrap">Actual Count</TableHead>
+                <TableHead className="text-center lg:w-[20%]">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {parsedData &&
+                parsedData.map((i, idx) => (
+                  <TableRow key={idx}>
+                    <TableCell>{i.sku}</TableCell>
+                    <TableCell>{i.name}</TableCell>
+                    <TableCell className="text-center">{i.soh}</TableCell>
+                    <TableCell className="text-center">{i.actualCount}</TableCell>
+                    <TableCell className="text-center p-3">
+                      <div className="inline-flex items-center gap-1 px-2 py-0.5 text-green-400 bg-green-50 border rounded-badge text-badge">
+                        <i className="bi bi-check2"></i> <span>Imported</span>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
     </>
   );
 };
