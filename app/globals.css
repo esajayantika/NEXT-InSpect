@@ -121,7 +121,7 @@
   --text-label-field: 13px;
   --text-label-field--line-height: 18px;
 
-  --text-table-cell: 17px;
+  --text-table-cell: 15px;
   --text-table-cell--line-height: 17px;
 
   --text-table-header: 12px;
@@ -292,6 +292,9 @@ body {
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success-bg: var(--toast-success-bg);
+  --color-success-border: var(--toast-success-border);
+  --color-success-text: var(--toast-success-text);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -308,11 +311,14 @@ body {
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
+  --toast-success-bg: oklch(0.72 0.17 155 / 0.14);
+  --toast-success-border: oklch(0.65 0.17 155 / 0.38);
+  --toast-success-text: oklch(0.38 0.12 155);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.53 0.17 269);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
+  --secondary: oklch(22.185% 0.01117 17.904);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);

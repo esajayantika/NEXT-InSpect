@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { Button } from "@/components/ui/button";
+import { Alert } from "@/components/ui/alert";
 import Papa from "papaparse";
 import type { CsvData } from "../types";
 
@@ -12,11 +13,13 @@ type DataInputProps = {
 const UploadFile = ({ onadd, onReset }: DataInputProps) => {
   const [parsedData, setParsedData] = useState<CsvData[] | null>(null);
   const [fileName, setFileName] = useState("");
+  const [error, setError] = useState("");
 
   // fungsi reset inputan sebelum masukin data baru
   const handleReset = () => {
     setParsedData(null);
     setFileName("");
+    setError("");
     onReset();
   };
 
@@ -30,6 +33,8 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
       // reset data jika sebelumnya ada upload
       setParsedData(null);
 
+      setError("");
+
       // olah file yang diupload dengan papaparse
       Papa.parse<string[]>(file, {
         // tentukan sendiri key, membuat head sendiri
@@ -38,30 +43,48 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
         skipEmptyLines: true,
 
         complete: (results) => {
+          const rows = results.data.filter((row) => row.length > 0);
+
+          if (results.errors.length > 0 || rows.length === 0) {
+            setError("Invalid CSV File - content is corrupted or empty");
+            setParsedData(null);
+            return;
+          }
+
           // simpan data hasil parsing
-          const inputObjects: CsvData[] = results.data.map((row) => ({
-            sku: String(row[0] ?? "").trim(),
-            name: String(row[1] ?? "").trim(),
-            soh: Number(row[2]),
-            actualCount: Number(row[3]),
-          }));
-          console.log("Hasil parsing: ", inputObjects);
+          const inputObjects: CsvData[] = [];
+
+          for (const row of rows) {
+            const sku = String(row[0] ?? "").trim();
+            const name = String(row[1] ?? "").trim();
+            const soh = Number(row[2]);
+            const actualCount = Number(row[3]);
+
+            if (row.length !== 4 || !sku || !name || row[2] === "" || row[3] === "" || !Number.isFinite(soh) || !Number.isFinite(actualCount)) {
+              setError("Invalid CSV - expected columns: sku, name, soh, actualCount");
+              setParsedData(null);
+              return;
+            }
+            inputObjects.push({ sku, name, soh, actualCount });
+          }
           setParsedData(inputObjects);
           onadd(inputObjects);
         },
-        error: (error) => {
-          console.error("Gagal parsing CSV: ", error);
+        error: () => {
+          setError("Invalid CSV file - file could not be read");
+          setParsedData(null);
         },
       });
     },
     [onadd],
   );
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, open, isDragActive } = useDropzone({
     onDrop,
     accept: { "text/csv": [".csv"] },
     multiple: false,
     maxFiles: 1,
+    noClick: true,
   });
 
   return (
@@ -74,18 +97,51 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
       <div className="flex flex-col w-full bg-surface p-4 rounded-lg">
         <h4>Import CSV</h4>
         <div className="text-body-s">Use final data that will be inspected in this batch</div>
-        <div {...getRootProps({ className: `dropzone ${isDragActive ? "dropzone-active" : ""} w-full max-w-2xl mx-auto mt-6 bg-surface-selected p-10 text-center cursor-pointer border-2 border-dashed rounded-md border-primary-200` })}>
-          <input {...getInputProps()} />
-          {isDragActive ? <p>Lepaskan file CSV disini...</p> : <p>Drag & drop file CSV, atau klik area untuk memilih...</p>}
+        <div className="flex flex-col lg:flex-row gap-4 items-stretch">
+          <div
+            {...getRootProps({
+              className: `dropzone ${isDragActive ? "dropzone-active" : ""} flex flex-col min-h-48 w-full mt-2 bg-surface-selected p-10 items-center justify-center cursor-pointer border-2 border-dashed rounded-md border-primary-200`,
+            })}
+          >
+            <input {...getInputProps()} />
+            {isDragActive ? (
+              <p className="text-table-cell">Drop your file here...</p>
+            ) : (
+              <div className="flex flex-col items-center">
+                <i className="bi bi-upload text-2xl"></i>
+                <h5>Drag & drop file here...</h5>
+                <p className="text-table-cell">or chose files from your device</p>
+              </div>
+            )}
+            <Button variant={"default"} size={"lg"} className={"mt-1"} onClick={open}>
+              Browse
+            </Button>
+          </div>
+          <div className="flex flex-col min-h-10 mt-2 p-5 border border-primary-200 rounded-2xl">
+            <div className="gap-2 text-left">
+              <h6>Document Format</h6>
+              <p className="text-label-field font-bold">File Type</p>
+              <p className="text-badge">CSV</p>
+              <p className="text-label-field font-bold">Required Column</p>
+              <p className="text-badge">SKU, Name, SOH, Actual Count</p>
+            </div>
+            <Button className="mt-2" variant={"destructive"} size={"xl"} onClick={handleReset}>
+              <i className="bi bi-arrow-counterclockwise"></i>
+              Reset
+            </Button>
+          </div>
         </div>
-        <div className="flex items-center justify-center min-h-10 mt-2">
-          <Button type="button" className="w-50 h-12.5 border border-amber-50 rounded-2xl text-surface text-body-m bg-action cursor-pointer hover:bg-primary-500" onClick={handleReset}>
-            Reset data
-          </Button>
-        </div>
+        {fileName && !error && (
+          <Alert variant={"success"} className="mt-2">
+            Selected File: {fileName}
+          </Alert>
+        )}
+        {error && (
+          <Alert variant={"destructive"} className="mt-2">
+            {error}
+          </Alert>
+        )}
       </div>
-
-      {fileName && <p>File dipilih: {fileName}</p>}
 
       {/* Preview data yang berhasil di parsing */}
       {parsedData && (
