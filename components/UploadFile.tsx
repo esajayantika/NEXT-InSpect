@@ -157,9 +157,9 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
             <p className="text-badge">{parsedData?.length} Rows</p>
           </div>
         </div>
-        <div className="w-full overflow-x-auto rounded-md border">
-          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed">
-            <TableHeader>
+        <div className="w-full overflow-hidden rounded-md border">
+          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed" containerClassName="max-h-80 overflow-auto">
+            <TableHeader className="sticky top-0 z-10 bg-background">
               <TableRow>
                 <TableHead className="lg:w-[15%]">SKU</TableHead>
                 <TableHead className="lg:w-[37%]">Name</TableHead>

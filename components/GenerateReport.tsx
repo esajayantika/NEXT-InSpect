@@ -1,5 +1,12 @@
+"use client";
+
 import type { Report } from "../types";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import "./GenerateReport.css";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import ShortandFilter from "@/components/Organism/ShortandFilter";
 
 type GenerateReportProps = {
   onGenerate: () => void;
@@ -9,37 +16,56 @@ type GenerateReportProps = {
 const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
   return (
     <div>
-      <h1>Report Variance</h1>
-      <div className="items-center justify-center min-h-10">
-        <button className=" w-50 h-12.5 border border-amber-50 rounded-2xl text-surface text-body-m bg-action cursor-pointer" type="button" onClick={onGenerate}>
-          Generate
-        </button>
+      <div>
+        <div className="text-label-nav text-control-fg font-bold">STOCK COUNT VALIDATION</div>
+        <h1>Detail Reports</h1>
+        <div className="text-body-m">Review all findings and revise the actual count as needed.</div>
       </div>
+      <Button variant={"default"} size={"xl"} className={"mt-1"} onClick={onGenerate}>
+        Generate
+      </Button>
 
-      {reports &&
-        reports.map((report, index) => (
-          <div className="var-result" key={index}>
-            <h4>Variance Report ID: {index}</h4>
-            <div>
-              <p>Item Sku : {report.sku}</p>
-              <p>Name : {report.name}</p>
-            </div>
-            <div className="var-group">
-              <p>Total Variance :</p>
-              <span className="variance">{report.variance}</span>
-            </div>
-            <p>Conclusion : {report.status}</p>
-            <div className="flag-card">
-              <h5>Reason: </h5>
-              <ul>
-                {report.reasons.map((reason, index) => (
-                  <li key={index}>{reason}</li>
-                ))}
-              </ul>
-              <span>Total Flaged: {report.totalFlags}</span>
-            </div>
+      <div className="flex flex-col w-full bg-surface p-4 rounded-lg mt-4">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col">
+            <h4>All Reports</h4>
+            <p className="text-body-s">{reports?.length} findings from batch SO-261203</p>
           </div>
-        ))}
+          <div className="flex flex-col lg:flex-row">
+            <Field orientation="horizontal">
+              <Input type="search" placeholder="Search..." />
+            </Field>
+            <ShortandFilter />
+          </div>
+        </div>
+        <div className="w-full overflow-hidden rounded-md border">
+          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed" containerClassName="max-h-150 overflow-auto">
+            <TableHeader className="sticky top-0 z-10 bg-background">
+              <TableRow>
+                <TableHead className="lg:w-[8%]">SKU</TableHead>
+                <TableHead className="lg:w-[32%]">Name</TableHead>
+                <TableHead className="text-center lg:w-[42%]">Issues</TableHead>
+                <TableHead className="text-center lg:w-[6%]">SOH</TableHead>
+                <TableHead className="text-center lg:w-[6%] whitespace-nowrap">Actual</TableHead>
+                <TableHead className="text-center lg:w-[6%] whitespace-nowrap">Var</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {reports &&
+                reports.map((report, index) => (
+                  <TableRow key={index}>
+                    <TableCell>{report.sku}</TableCell>
+                    <TableCell className="truncate">{report.name}</TableCell>
+                    <TableCell className="truncate">{report.reasons.length > 0 ? report.reasons.join(", ") : "-"}</TableCell>
+                    <TableCell className="text-center">{report.soh}</TableCell>
+                    <TableCell className="text-center">{report.actualCount}</TableCell>
+                    <TableCell className="text-center">{report.variance}</TableCell>
+                  </TableRow>
+                ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
     </div>
   );
 };
