@@ -3,7 +3,6 @@
 import type { Report } from "../types";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import "./GenerateReport.css";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import ShortandFilter from "@/components/Organism/ShortandFilter";

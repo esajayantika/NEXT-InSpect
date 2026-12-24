@@ -7,7 +7,6 @@ import { Alert } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Papa from "papaparse";
 import type { CsvData } from "../types";
-import { parse } from "path";
 
 type DataInputProps = {
   onadd: (items: CsvData[]) => void;
