@@ -4,7 +4,7 @@ export const analizeVariance = (item: ItemData): Report => {
   const isZeroStock = item.soh === 0 && item.actualCount === 0;
   const isSohHigher = item.soh > item.actualCount;
   const isSohLower = item.soh < item.actualCount;
-  const itemVariance = item.actualCount - item.soh;
+  const itemVariance = item.soh - item.actualCount;
 
   let message = "";
   if (isZeroStock) {

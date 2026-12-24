@@ -34,7 +34,9 @@ export type Harga = {
 
 export type CsvData = {
   sku: string;
+  upc: string;
   name: string;
   soh: number;
   actualCount: number;
+  variance: number;
 };
