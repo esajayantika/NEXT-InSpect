@@ -10,14 +10,14 @@ type GenerateReportProps = {
 
 const TopReport = ({ reports }: GenerateReportProps) => {
   // ambil 5 report dengan total flag (reasons) terbanyak
-  const topReports = useMemo(() => [...(reports ?? [])].sort((a, b) => b.totalFlags - a.totalFlags).slice(0, 5), [reports]);
+  const topReports = useMemo(() => [...(reports ?? [])].sort((a, b) => b.totalFlags - a.totalFlags).slice(0, 6), [reports]);
 
   return (
     <div className="flex flex-col bg-surface rounded-panel p-4">
       <div className="flex flex-col lg:flex-row lg:justify-between">
         <div className="flex flex-col">
           <h4>Immediate Action Required</h4>
-          <div className="text-body-s">Top 5 Priority issues to check first</div>
+          <div className="text-body-s">Top 6 Priority issues to check first</div>
         </div>
         <Link
           href="/reports"

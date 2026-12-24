@@ -40,7 +40,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
 
       // olah file yang diupload dengan papaparse
       Papa.parse<string[]>(file, {
-        // tentukan sendiri key, membuat head sendiri
+        // tentukan sendiri key, file khusus tanpa header
         header: false,
         // lewati baris kosong
         skipEmptyLines: true,
@@ -59,16 +59,17 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
 
           for (const row of rows) {
             const sku = String(row[0] ?? "").trim();
-            const name = String(row[1] ?? "").trim();
-            const soh = Number(row[2]);
-            const actualCount = Number(row[3]);
-
-            if (row.length !== 4 || !sku || !name || row[2] === "" || row[3] === "" || !Number.isFinite(soh) || !Number.isFinite(actualCount)) {
-              setError("Invalid CSV - expected columns: sku, name, soh, actualCount");
+            const upc = String(row[1] ?? "").trim();
+            const name = String(row[2] ?? "").trim();
+            const soh = Number(row[3]);
+            const actualCount = Number(row[4]);
+            const variance = Number(row[5]);
+            if (row.length !== 6 || !sku || !upc || !name || row[3] === "" || row[4] === "" || row[5] === "" || !Number.isFinite(soh) || !Number.isFinite(actualCount) || !Number.isFinite(variance)) {
+              setError("Invalid CSV - expected columns: sku, upc, name, soh, actualCount, variance");
               setParsedData(null);
               return;
             }
-            inputObjects.push({ sku, name, soh, actualCount });
+            inputObjects.push({ sku, upc, name, soh, actualCount, variance });
           }
           setParsedData(inputObjects);
           onadd(inputObjects);
@@ -113,7 +114,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
               <div className="flex flex-col items-center">
                 <i className="bi bi-upload text-2xl"></i>
                 <h5>Drag & drop file here...</h5>
-                <p className="text-table-cell">or chose files from your device</p>
+                <p className="text-table-cell">or choose files from your device</p>
               </div>
             )}
             <Button variant={"default"} size={"lg"} className={"mt-1"} onClick={open}>
@@ -126,7 +127,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
               <p className="text-label-field font-bold">File Type</p>
               <p className="text-badge">CSV</p>
               <p className="text-label-field font-bold">Required Column</p>
-              <p className="text-badge">SKU, Name, SOH, Actual Count</p>
+              <p className="text-badge">SKU, UPC, Name, SOH, Actual, Variance</p>
             </div>
             <Button className="mt-2" variant={"destructive"} size={"xl"} onClick={handleReset}>
               <i className="bi bi-arrow-counterclockwise"></i>
@@ -136,7 +137,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
         </div>
         {fileName && !error && (
           <Alert variant={"success"} className="mt-2">
-            Selected File: {fileName}
+            Imported File: {fileName}
           </Alert>
         )}
         {error && (
@@ -161,10 +162,12 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
             <TableHeader className="sticky top-0 z-10 bg-background">
               <TableRow>
                 <TableHead className="lg:w-[15%]">SKU</TableHead>
+                <TableHead className="lg:w-[15%]">UPC</TableHead>
                 <TableHead className="lg:w-[37%]">Name</TableHead>
-                <TableHead className="text-center lg:w-[12%]">SOH</TableHead>
-                <TableHead className="text-center lg:w-[16%] whitespace-nowrap">Actual Count</TableHead>
-                <TableHead className="text-center lg:w-[20%]">Status</TableHead>
+                <TableHead className="text-center lg:w-[8%]">SOH</TableHead>
+                <TableHead className="text-center lg:w-[8%]">Actual</TableHead>
+                <TableHead className="text-center lg:w-[8%]">Variance</TableHead>
+                <TableHead className="text-center lg:w-[9%]">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -172,9 +175,11 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
                 parsedData.map((i, idx) => (
                   <TableRow key={idx}>
                     <TableCell>{i.sku}</TableCell>
+                    <TableCell>{i.upc}</TableCell>
                     <TableCell>{i.name}</TableCell>
                     <TableCell className="text-center">{i.soh}</TableCell>
                     <TableCell className="text-center">{i.actualCount}</TableCell>
+                    <TableCell className="text-center">{i.variance}</TableCell>
                     <TableCell className="text-center p-3">
                       <div className="inline-flex items-center gap-1 px-2 py-0.5 text-green-400 bg-green-50 border rounded-badge text-badge">
                         <i className="bi bi-check2"></i> <span>Imported</span>

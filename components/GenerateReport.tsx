@@ -28,7 +28,9 @@ const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col">
             <h4>All Reports</h4>
-            <p className="text-body-s">{reports?.length} findings from batch SO-261203</p>
+            <p className="text-body-s">
+              {reports?.filter((report) => report.variance !== 0).length} findings from {reports?.length} data.
+            </p>
           </div>
           <div className="flex flex-col lg:flex-row">
             <Field orientation="horizontal">
@@ -43,7 +45,7 @@ const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
               <TableRow>
                 <TableHead className="lg:w-[8%]">SKU</TableHead>
                 <TableHead className="lg:w-[32%]">Name</TableHead>
-                <TableHead className="text-center lg:w-[42%]">Issues</TableHead>
+                <TableHead className="lg:w-[42%]">Issues</TableHead>
                 <TableHead className="text-center lg:w-[6%]">SOH</TableHead>
                 <TableHead className="text-center lg:w-[6%] whitespace-nowrap">Actual</TableHead>
                 <TableHead className="text-center lg:w-[6%] whitespace-nowrap">Var</TableHead>
@@ -51,16 +53,18 @@ const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
             </TableHeader>
             <TableBody>
               {reports &&
-                reports.map((report, index) => (
-                  <TableRow key={index}>
-                    <TableCell>{report.sku}</TableCell>
-                    <TableCell className="truncate">{report.name}</TableCell>
-                    <TableCell className="truncate">{report.reasons.length > 0 ? report.reasons.join(", ") : "-"}</TableCell>
-                    <TableCell className="text-center">{report.soh}</TableCell>
-                    <TableCell className="text-center">{report.actualCount}</TableCell>
-                    <TableCell className="text-center">{report.variance}</TableCell>
-                  </TableRow>
-                ))}
+                reports
+                  .filter((report) => report.variance !== 0)
+                  .map((report, index) => (
+                    <TableRow key={index}>
+                      <TableCell>{report.sku}</TableCell>
+                      <TableCell className="truncate">{report.name}</TableCell>
+                      <TableCell className="truncate">{report.reasons.length > 0 ? report.reasons.join(", ") : "-"}</TableCell>
+                      <TableCell className="text-center">{report.soh}</TableCell>
+                      <TableCell className="text-center">{report.actualCount}</TableCell>
+                      <TableCell className="text-center">{report.variance}</TableCell>
+                    </TableRow>
+                  ))}
             </TableBody>
           </Table>
         </div>
