@@ -26,7 +26,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
       if (report.reasons.includes("Item Stock Control!")) {
         acc.StockControl += 1;
       }
-      if (report.reasons.includes("Item Slow & Dead Moving!")) {
+      if (report.reasons.includes("Item Slow/Dead Moving!")) {
         acc.SlowMoving += 1;
       }
       return acc;
@@ -102,7 +102,7 @@ const Dashboard = ({ reports }: GenerateReportProps) => {
               Slow
             </span>
           </div>
-          <div className="text-table-cell mt-4">Item Slow & Dead Moving</div>
+          <div className="text-table-cell mt-4">Item Slow/Dead Moving</div>
           <div className="flex items-center gap-2">
             <div className="text-parameter">{Summary.SlowMoving}</div>
             <div className="text-caption">Unit</div>

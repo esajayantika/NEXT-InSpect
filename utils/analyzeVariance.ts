@@ -24,7 +24,7 @@ export const analizeVariance = (item: ItemData): Report => {
     { condition: itemVariance !== 0 && item.price >= 30000, message: "High Value Variance!" },
     { condition: Math.abs(itemVariance) >= 5, message: "Abnormal Variance!" },
     { condition: itemVariance !== 0 && item.stockControl === true, message: "Item Stock Control!" },
-    { condition: itemVariance !== 0 && item.itemMovement === true, message: "Item Slow & Dead Moving!" },
+    { condition: itemVariance !== 0 && item.itemMovement === true, message: "Item Slow/Dead Moving!" },
   ];
 
   const reason: string[] = rules.filter((rule) => rule.condition).map((rule) => rule.message);
