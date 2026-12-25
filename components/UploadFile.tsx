@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Papa from "papaparse";
 import type { CsvData } from "../types";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination";
 
 type DataInputProps = {
   onadd: (items: CsvData[]) => void;
@@ -17,6 +18,8 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
   const [parsedData, setParsedData] = useState<CsvData[] | null>(null);
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 100;
 
   // fungsi reset inputan sebelum masukin data baru
   const handleReset = () => {
@@ -91,6 +94,25 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
     noClick: true,
   });
 
+  // pagination page
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const paginatedData = (parsedData ?? []).slice(startIndex, startIndex + pageSize);
+
+  const totalPages = Math.ceil((parsedData ?? []).length / pageSize);
+
+  // elipsis, pembatasan urutan tampilan halaman sisanya yang jauh tampilin ....
+  const pageItems = () => {
+    const items: (number | "ellipsis")[] = [];
+    for (let i = 1; i <= totalPages; i++) {
+      const nearCurrent = Math.abs(i - currentPage) <= 1;
+      const edge = i === 1 || i === totalPages;
+      if (edge || nearCurrent) items.push(i);
+      else if (items[items.length - 1] !== "ellipsis") items.push("ellipsis");
+    }
+    return items;
+  };
+
   return (
     <>
       <div>
@@ -158,7 +180,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
           </div>
         </div>
         <div className="w-full overflow-hidden rounded-md border">
-          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed" containerClassName="max-h-80 overflow-auto">
+          <Table className="w-full min-w-150 lg:min-w-0 lg:table-fixed" containerClassName="max-h-90 overflow-auto">
             <TableHeader className="sticky top-0 z-10 bg-background">
               <TableRow>
                 <TableHead className="lg:w-[15%]">SKU</TableHead>
@@ -170,9 +192,9 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
                 <TableHead className="text-center lg:w-[9%]">Status</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody className="p-3">
               {parsedData &&
-                parsedData.map((i, idx) => (
+                paginatedData.map((i, idx) => (
                   <TableRow key={idx}>
                     <TableCell>{i.sku}</TableCell>
                     <TableCell>{i.upc}</TableCell>
@@ -190,6 +212,35 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
             </TableBody>
           </Table>
         </div>
+        {totalPages > 1 && (
+          <div className="py-2 items-center justify-center">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} />
+                </PaginationItem>
+
+                {pageItems().map((item, idx) =>
+                  item === "ellipsis" ? (
+                    <PaginationItem key={`ellipsis-${idx}`}>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  ) : (
+                    <PaginationItem key={item}>
+                      <PaginationLink isActive={currentPage === item} onClick={() => setCurrentPage(item)}>
+                        {item}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ),
+                )}
+
+                <PaginationItem>
+                  <PaginationNext onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
       </div>
     </>
   );
