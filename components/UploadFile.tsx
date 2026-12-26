@@ -5,7 +5,7 @@ import { useDropzone } from "react-dropzone";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import Papa from "papaparse";
+import { papaPa } from "@/utils/papaPa";
 import type { CsvData } from "../types";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination";
 
@@ -29,59 +29,50 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
     onReset();
   };
 
+  // handle data yang disediakan aplikasi, kalau user pilih data demo
+  const handleDemo = () => {
+    setFileName("All Finall So Regular Store Demo.csv");
+    setParsedData(null);
+    setError("");
+    setCurrentPage(1);
+
+    papaPa(
+      "/data/ALL_FINAL_SO_REGULER_CG20_DEMO_DATA.csv",
+      (rows) => {
+        setParsedData(rows);
+        onadd(rows);
+      },
+      (msg) => {
+        setError(msg);
+        setParsedData(null);
+      },
+    );
+  };
+
+  // handle data import dari perangkat user
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
       // hanya ambil file pertama / mencegah upload multiple file
       const file = acceptedFiles[0];
       if (!file) return;
-
       setFileName(file.name);
       // reset data jika sebelumnya ada upload
       setParsedData(null);
-
       setError("");
+      // start from page 1
+      setCurrentPage(1);
 
-      // olah file yang diupload dengan papaparse
-      Papa.parse<string[]>(file, {
-        // tentukan sendiri key, file khusus tanpa header
-        header: false,
-        // lewati baris kosong
-        skipEmptyLines: true,
-
-        complete: (results) => {
-          const rows = results.data.filter((row) => row.length > 0);
-
-          if (results.errors.length > 0 || rows.length === 0) {
-            setError("Invalid CSV File - content is corrupted or empty");
-            setParsedData(null);
-            return;
-          }
-
-          // simpan data hasil parsing
-          const inputObjects: CsvData[] = [];
-
-          for (const row of rows) {
-            const sku = String(row[0] ?? "").trim();
-            const upc = String(row[1] ?? "").trim();
-            const name = String(row[2] ?? "").trim();
-            const soh = Number(row[3]);
-            const actualCount = Number(row[4]);
-            const variance = Number(row[5]);
-            if (row.length !== 6 || !sku || !upc || !name || row[3] === "" || row[4] === "" || row[5] === "" || !Number.isFinite(soh) || !Number.isFinite(actualCount) || !Number.isFinite(variance)) {
-              setError("Invalid CSV - expected columns: sku, upc, name, soh, actualCount, variance");
-              setParsedData(null);
-              return;
-            }
-            inputObjects.push({ sku, upc, name, soh, actualCount, variance });
-          }
-          setParsedData(inputObjects);
-          onadd(inputObjects);
+      papaPa(
+        file,
+        (rows) => {
+          setParsedData(rows);
+          onadd(rows);
         },
-        error: () => {
-          setError("Invalid CSV file - file could not be read");
+        (msg) => {
+          setError(msg);
           setParsedData(null);
         },
-      });
+      );
     },
     [onadd],
   );
@@ -141,6 +132,9 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
             )}
             <Button variant={"default"} size={"lg"} className={"mt-1"} onClick={open}>
               Browse
+            </Button>
+            <Button variant={"outline"} size={"xs"} className={"mt-1"} onClick={handleDemo}>
+              Or Use Demo Data
             </Button>
           </div>
           <div className="flex flex-col min-h-10 mt-2 p-5 border border-primary-200 rounded-2xl">
