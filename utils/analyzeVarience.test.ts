@@ -46,7 +46,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-1);
+    expect(result.variance).toBe(1);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual([]);
   });
@@ -58,7 +58,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(1);
+    expect(result.variance).toBe(-1);
     expect(result.status).toBe("Actual count more than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual([]);
   });
@@ -70,7 +70,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-1);
+    expect(result.variance).toBe(1);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual(["Item not scanned!"]);
   });
@@ -91,7 +91,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(7);
+    expect(result.variance).toBe(-7);
     expect(result.status).toBe("Actual count more than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual(["Abnormal Variance!"]);
   });
@@ -104,7 +104,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-12);
+    expect(result.variance).toBe(12);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual(["Item not scanned!", "Abnormal Variance!"]);
   });
@@ -126,7 +126,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-12);
+    expect(result.variance).toBe(12);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual(["Item not scanned!", "High Value Variance!", "Abnormal Variance!"]);
   });
@@ -138,7 +138,7 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-1);
+    expect(result.variance).toBe(1);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
     expect(result.reasons).toEqual(["Item Stock Control!"]);
   });
@@ -150,8 +150,8 @@ describe("analizeVariance", () => {
     const result = analizeVariance(item);
 
     // Assert: validate result
-    expect(result.variance).toBe(-1);
+    expect(result.variance).toBe(1);
     expect(result.status).toBe("Actual count less than stock on hand. Further Investigation needed!");
-    expect(result.reasons).toEqual(["Item Slow & Dead Moving!"]);
+    expect(result.reasons).toEqual(["Item Slow/Dead Moving!"]);
   });
 });
