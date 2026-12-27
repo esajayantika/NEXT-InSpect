@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Poppins, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import NavBar from "@/components/NavBar";
 import TopBar from "@/components/TopBar";
 import { AppProvider } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/next";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/Sidebar";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -34,13 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen flex flex-col lg:flex-row">
         <TooltipProvider>
           <AppProvider>
-            <aside className="lg:sticky lg:top-0 lg:h-screen lg:w-sidebar shrink-0 text-ink">
-              <NavBar />
-            </aside>
-            <div className="flex-1 flex flex-col min-w-0">
-              <TopBar />
-              <main className="flex flex-col gap-5 lg:gap-6 px-4 py-4 lg:px-8 lg:py-7 max-w-360">{children}</main>
-            </div>
+            <SidebarProvider>
+              <AppSidebar />
+              <div className="flex-1 flex flex-col min-w-0">
+                <TopBar />
+                <main className="flex flex-col gap-5 lg:gap-6 px-4 py-4 lg:px-8 lg:py-7 max-w-360">{children}</main>
+              </div>
+            </SidebarProvider>
           </AppProvider>
         </TooltipProvider>
         <Analytics />
