@@ -15,7 +15,6 @@ const DashboardHero = () => {
       />
 
       <div className="relative z-10 flex flex-col gap-2">
-        <div className="text-overline text-amber-50">Inventory Validation Layer</div>
         <h2 className="text-amber-50">Dashboard Variance</h2>
         <div className="text-body-m text-amber-50">Review stock discrepancies and prioritize findings before final results are approved</div>
       </div>
