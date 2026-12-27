@@ -19,7 +19,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 100;
+  const pageSize = 200;
 
   // fungsi reset inputan sebelum masukin data baru
   const handleReset = () => {
@@ -109,7 +109,6 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
       <div>
         <div className="text-label-nav text-control-fg font-bold">DATA RESOURCE</div>
         <h1>Stock Count Data</h1>
-        <div className="text-body-m">Import your final stock count CSV to review and validate.</div>
       </div>
       <div className="flex flex-col w-full bg-surface p-4 rounded-lg">
         <h4>Import CSV</h4>

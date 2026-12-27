@@ -16,9 +16,8 @@ const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
   return (
     <div>
       <div>
-        <div className="text-label-nav text-control-fg font-bold">STOCK COUNT VALIDATION</div>
+        <div className="text-label-nav text-control-fg font-bold">ISSUES DETECTED</div>
         <h1>Detail Reports</h1>
-        <div className="text-body-m">Review all findings and revise the actual count as needed.</div>
       </div>
       <Button variant={"default"} size={"xl"} className={"mt-1"} onClick={onGenerate}>
         Generate
